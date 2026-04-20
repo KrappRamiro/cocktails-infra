@@ -1,0 +1,12 @@
+# Copiar este archivo a terraform.tfvars y completar los valores
+# NUNCA commitear terraform.tfvars (tiene secretos)
+
+cloudflare_api_token  = "tu_api_token_aqui"
+cloudflare_account_id = "tu_account_id_aqui"
+event_name            = "Cumpleaños de [nombre]"
+worker_name           = "cocktail-worker"
+pages_project_name    = "cocktail-app"
+
+# Opcional: dominio personalizado
+# custom_domain = "cocktails.krapp.dev"
+# zone_id       = "tu_zone_id_aqui"
