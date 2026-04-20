@@ -33,8 +33,14 @@ variable "custom_domain" {
   default     = ""
 }
 
-variable "zone_id" {
-  description = "Zone ID de Cloudflare para el dominio raíz (ej: krapp.dev). Requerido si se usa custom_domain."
+variable "zone_name" {
+  description = "Dominio raíz en Cloudflare (ej: krapp.dev). Requerido si se usa custom_domain o worker_custom_domain."
+  type        = string
+  default     = ""
+}
+
+variable "worker_custom_domain" {
+  description = "Dominio personalizado para el Worker (ej: cocktails-worker.krapp.dev). Dejar vacío para usar solo el dominio de workers.dev."
   type        = string
   default     = ""
 }

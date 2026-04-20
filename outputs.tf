@@ -10,5 +10,5 @@ output "pages_url" {
 
 output "worker_url" {
   description = "URL del Worker (una vez deployado)"
-  value       = "https://${var.worker_name}.workers.dev"
+  value       = var.worker_custom_domain != "" ? "https://${var.worker_custom_domain}" : "https://${var.worker_name}.workers.dev"
 }

@@ -7,6 +7,7 @@ event_name            = "Cumpleaños de [nombre]"
 worker_name           = "cocktail-worker"
 pages_project_name    = "cocktail-app"
 
-# Opcional: dominio personalizado
-# custom_domain = "cocktails.krapp.dev"
-# zone_id       = "tu_zone_id_aqui"
+# Opcional: dominios personalizados
+# zone_name            = "krapp.dev"
+# custom_domain        = "cocktails.krapp.dev"
+# worker_custom_domain = "cocktails-worker.krapp.dev"

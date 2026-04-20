@@ -11,6 +11,14 @@ provider "cloudflare" {
   api_token = var.cloudflare_api_token
 }
 
+data "cloudflare_zone" "root" {
+  count = (var.custom_domain != "" || var.worker_custom_domain != "") ? 1 : 0
+  filter = {
+    account_id = var.cloudflare_account_id
+    name       = var.zone_name
+  }
+}
+
 # ─────────────────────────────────────────────────────────────
 # D1 Database
 # ─────────────────────────────────────────────────────────────
@@ -48,7 +56,7 @@ resource "cloudflare_pages_project" "frontend" {
         }
         VITE_API_URL = {
           type  = "plain_text"
-          value = "https://${var.worker_name}.workers.dev"
+          value = var.worker_custom_domain != "" ? "https://${var.worker_custom_domain}" : "https://${var.worker_name}.workers.dev"
         }
       }
     }
@@ -64,10 +72,10 @@ resource "cloudflare_pages_project" "frontend" {
 
 resource "cloudflare_dns_record" "frontend" {
   count   = var.custom_domain != "" ? 1 : 0
-  zone_id = var.zone_id
-  name    = var.custom_domain
+  zone_id = data.cloudflare_zone.root[0].id
+  name    = "cocktails"
   type    = "CNAME"
-  content = "${var.pages_project_name}.pages.dev"
+  content = cloudflare_pages_project.frontend.subdomain
   proxied = true
   ttl     = 1
 }
